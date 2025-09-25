@@ -46,7 +46,7 @@
 
 -define(CONVERT_OPENOFFICE_CMD, <<"libreoffice "
                                   "--headless "
-                                  "--convert-to pdf $FROM "
+                                  "--convert-to pdf:writer_pdf_Export $FROM "
                                   "--outdir $WORKDIR "
                                   " 2>&1 "
                                   "|egrep 'parser error|Error' "
