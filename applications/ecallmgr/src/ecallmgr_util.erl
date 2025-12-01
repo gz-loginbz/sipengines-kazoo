@@ -1175,6 +1175,11 @@ get_sip_contact(#bridge_endpoint{invite_format = <<"route">>, route=Route}) ->
     Route;
 get_sip_contact(#bridge_endpoint{invite_format = <<"loopback">>, route=Route}) ->
     <<"loopback/", Route/binary, "/", (?DEFAULT_FREESWITCH_CONTEXT)/binary>>;
+
+%% NEW: If a route is defined, use it regardless of invite_format (e.g. e164)
+get_sip_contact(#bridge_endpoint{route=Route}) when Route =/= 'undefined' -> Route;
+
+%% Existing catch-all for registration lookup
 get_sip_contact(#bridge_endpoint{ip_address='undefined'
                                 ,realm=Realm
                                 ,username=Username
